@@ -35,3 +35,7 @@ CRM, journal entries, private proof, unpublished client material, and unapproved
 claims.
 
 See `PUBLICATION_RULES.md` before adding public files.
+
+## Jules smoke test
+
+The Jules REST API path works end to end, confirmed on 2026-07-26.
