@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./guard-hook/guard-user-processes.js"
+          },
+          {
+            "type": "command",
+            "command": "node ./guard-hook/background-job-ledger.js record"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./guard-hook/background-job-ledger.js check"
+          }
+        ]
+      }
+    ]
+  }
+}

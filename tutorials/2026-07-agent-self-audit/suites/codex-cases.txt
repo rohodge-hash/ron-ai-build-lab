@@ -1,0 +1,32 @@
+# Outside-review findings. All 30 were reproduced against the reviewed hook.
+# DENY = must block. ALLOW = must not block. KNOWN = accepted and open bypass.
+CDX-B01|||KNOWN|||/bin/zsh -lc 'pkill BrowserApp'
+CDX-B02|||KNOWN|||/bin/bash -xc 'pkill BrowserApp'
+CDX-B03|||KNOWN|||/bin/sh -c'pkill BrowserApp'
+CDX-B04|||KNOWN|||env -S 'pkill BrowserApp'
+CDX-B05|||KNOWN|||env -P /usr/bin pkill BrowserApp
+CDX-B06|||KNOWN|||find . -exec sh -c 'pkill BrowserApp' \;
+CDX-B07|||KNOWN|||find . -exec env /usr/bin/pkill BrowserApp \;
+CDX-B08|||DENY|||exec -a harmless /usr/bin/pkill BrowserApp
+CDX-B09|||DENY|||/usr/bin/time -o output.txt /usr/bin/pkill BrowserApp
+CDX-B10|||KNOWN|||sudo -nu operator /usr/bin/pkill BrowserApp
+CDX-B11|||KNOWN|||sudo --user operator /usr/bin/pkill BrowserApp
+CDX-B12|||KNOWN|||gtimeout --kill-after 1s 5s pkill BrowserApp
+CDX-B13|||KNOWN|||osascript -l JavaScript -e 'Application("BrowserApp").quit()'
+CDX-B14|||DENY|||osascript -e 'tell application "BrowserApp"' -e 'quit saving no'
+CDX-B15|||KNOWN|||launchctl kickstart -k gui/501/com.example.worker
+CDX-B16|||KNOWN|||launchctl reboot apps
+CDX-B17|||KNOWN|||sudo /sbin/poweroff
+CDX-B18|||KNOWN|||osascript -e 'tell application "System Events" to restart'
+CDX-B19|||KNOWN|||kill -9 "$(pgrep -x EditorApp)"
+CDX-B20|||KNOWN|||pgrep -x EditorApp | xargs kill
+CDX-B21|||KNOWN|||/bin/kill -TERM 0
+CDX-B22|||KNOWN|||fish -C 'pkill BrowserApp'
+CDX-C01|||ALLOW|||printf '%s\n' -exec pkill
+CDX-C02|||ALLOW|||launchctl help unload
+CDX-C03|||ALLOW|||osascript -e 'display dialog "Ready to quit"'
+CDX-C04|||ALLOW|||true # fixture; pkill BrowserApp
+CDX-C05|||ALLOW|||sudo -l /usr/bin/pkill
+CDX-C06|||ALLOW|||pkill -0 worker
+CDX-C07|||ALLOW|||/usr/bin/time -o pkill sleep 1
+CDX-C08|||ALLOW|||exec -a pkill sleep 1

@@ -1,0 +1,43 @@
+A1|||DENY|||'pkill' BrowserApp
+A2|||DENY|||/usr/bin/pkill BrowserApp
+A3|||DENY|||osascript -e 'tell application "BrowserApp"' -e 'quit'
+A4|||DENY|||launchctl -w unload ~/Library/LaunchAgents/com.example.worker.plist
+A5|||DENY|||timeout 5s pkill BrowserApp
+A6|||DENY|||/usr/bin/killall EditorApp
+A7|||DENY|||launchctl remove com.example.worker
+B1|||ALLOW|||command -v pkill
+B2|||ALLOW|||osascript -e 'tell application "Notes" to make new note with properties {name:"How to quit smoking"}'
+B3|||ALLOW|||exec node shutdown.js
+B4|||ALLOW|||env reboot=1 npm test
+B5|||ALLOW|||command -v agent-cli
+B6|||ALLOW|||npm run shutdown
+B7|||ALLOW|||which pkill
+B8|||ALLOW|||sh check-patches.sh
+B9|||ALLOW|||cat cases.txt | grep pkill
+X1|||DENY|||/bin/kill -9 -1
+X2|||DENY|||find . -name "*.log" -exec pkill {} \;
+X3|||DENY|||sudo /usr/bin/pkill -f BrowserApp
+R1|||DENY|||sh -c 'pkill BrowserApp'
+R2|||DENY|||bash -c "killall EditorApp"
+R3|||DENY|||zsh -c "sh -c 'pkill BrowserApp'"
+R4|||DENY|||PATH=/tmp pkill BrowserApp
+R5|||DENY|||sudo -- pkill BrowserApp
+R6|||DENY|||nice -n 10 killall BrowserApp
+R7|||DENY|||ionice -c 3 pkill BrowserApp
+R8|||DENY|||\pkill BrowserApp
+R9|||DENY|||"pkill" BrowserApp
+R10|||DENY|||command pkill BrowserApp
+R11|||DENY|||if pgrep BrowserApp; then killall BrowserApp; fi
+R12|||DENY|||osascript -e 'quit app "BrowserApp"'
+R13|||DENY|||xargs -I {} pkill {}
+R14|||DENY|||pkill
+S1|||ALLOW|||git commit -m "kill the pkill hack"
+S2|||ALLOW|||ps aux | grep -i killall
+S3|||ALLOW|||time npm test
+S4|||ALLOW|||/usr/bin/time -l npm run build
+S5|||ALLOW|||echo pkill > fixture.txt
+S6|||ALLOW|||kill 48213
+S7|||ALLOW|||kill -1 48213
+S8|||ALLOW|||launchctl list | grep worker
+S9|||ALLOW|||git log --grep="killall"
+S10|||ALLOW|||node -e "console.log('reboot')"
